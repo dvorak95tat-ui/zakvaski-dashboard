@@ -6,6 +6,7 @@ from plotly.subplots import make_subplots
 import os
 import re
 import hmac
+import hashlib
 
 # ==========================================
 # 1. НАСТРОЙКА (Тема Dairyco)
@@ -48,10 +49,17 @@ def gate():
     pwd = st.text_input("Пароль доступа", type="password", placeholder="Пароль выдаёт владелец дашборда")
     if pwd:
         try:
-            expected = str(st.secrets.get("APP_PASSWORD", "6861052"))
+            expected = st.secrets.get("APP_PASSWORD")
         except Exception:
-            expected = "6861052"
-        if hmac.compare_digest(pwd, expected):
+            expected = None
+        if expected:
+            ok = hmac.compare_digest(pwd, str(expected))
+        else:
+            ok = hmac.compare_digest(
+                hashlib.sha256(pwd.encode("utf-8")).hexdigest(),
+                "a04d3751fe88ecb0bbb57244be46499b7b351490ae891f581944973df76a3571",
+            )
+        if ok:
             st.session_state["zakvaski_auth"] = True
             st.rerun()
         st.error("Неверный пароль. Запросите доступ у владельца дашборда.")
