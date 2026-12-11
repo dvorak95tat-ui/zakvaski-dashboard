@@ -3,6 +3,8 @@
 Закрытый дашборд по продажам заквасок и пищевых добавок Danisco за 2026 год.
 Источник данных — `реализация 2026 Хомич по ноябрь.xlsx` (по листам-месяцам).
 
+[![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=https://github.com/dvorak95tat-ui/zakvaski-dashboard&branch=main&mainModule=app.py)
+
 ## Доступ
 
 Дашборд открывается по паролю. Пароль по умолчанию задан в `app.py`
@@ -42,7 +44,10 @@ README.md
 
 ## Публикация
 
-1. Репозиторий на GitHub.
-2. Streamlit Community Cloud → **New app** → выбрать репозиторий,
-   ветку `main` и файл `app.py`.
-3. При необходимости задать `APP_PASSWORD` в Secrets.
+1. Нажмите кнопку **Deploy to Streamlit** выше (или откройте
+   [share.streamlit.io](https://share.streamlit.io) → **Create app**).
+2. Репозиторий `dvorak95tat-ui/zakvaski-dashboard`, ветка `main`, файл `app.py`.
+3. Поддомен: `zakvaski` → приложение будет доступно по адресу
+   **https://zakvaski.streamlit.app**.
+4. Пароль по умолчанию — тот, что задан владельцем. При необходимости
+   переопределите его в **Settings → Secrets** (`APP_PASSWORD`).
